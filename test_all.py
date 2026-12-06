@@ -1,11 +1,13 @@
 import unittest
 
-from bubble_sort import bubble_sort
-from quick_sort import quick_sort
-from dynamic_array import Array
-from deque import Deque
-from linked_list import LinkedList
-from avl_tree import insert, to_list, height
+from data.avl_tree import height, insert, to_list
+from data.deque import Deque
+from data.dynamic_array import Array
+from data.linked_list import LinkedList
+from data.lru_cache import LRUCache
+from sorting import hash_quick_sort
+from sorting.bubble_sort import bubble_sort
+from sorting.quick_sort import quick_sort
 
 
 class TestSorts(unittest.TestCase):
@@ -18,6 +20,18 @@ class TestSorts(unittest.TestCase):
         self.assertEqual(quick_sort([3, 2, 1]), [1, 2, 3])
         self.assertEqual(quick_sort([5, 1, 4, 2, 8]), [1, 2, 4, 5, 8])
         self.assertEqual(quick_sort([]), [])
+
+    def test_hash_sort_preserves_duplicates(self):
+        numbers = [4, -2, 4, 0, -2, 4, 1]
+        self.assertEqual(hash_quick_sort.hash_sort(numbers), [-2, -2, 0, 1, 4, 4, 4])
+
+    def test_hash_sort_edge_cases(self):
+        for numbers in ([], [7], [5, 5, 5]):
+            with self.subTest(numbers=numbers):
+                self.assertEqual(hash_quick_sort.hash_sort(numbers), numbers)
+
+    def test_quick_sort_in_hash_quick_sort(self):
+        self.assertEqual(hash_quick_sort.quick_sort([2, -1, 0, 2, -3]), [-3, -1, 0, 2, 2])
 
 
 class TestArray(unittest.TestCase):
@@ -71,6 +85,43 @@ class TestAVLTree(unittest.TestCase):
             root = insert(root, x)
         self.assertEqual(height(root), 3)
         self.assertEqual(root.value, 4)
+
+
+class TestLRUCache(unittest.TestCase):
+    def test_invalid_capacity(self):
+        for capacity in (0, -1):
+            with self.subTest(capacity=capacity):
+                with self.assertRaises(ValueError):
+                    LRUCache(capacity)
+
+    def test_capacity_one(self):
+        cache = LRUCache(1)
+        self.assertIsNone(cache.get("a"))
+        cache.put("a", 1)
+        self.assertEqual(cache.get("a"), 1)
+        cache.put("b", 2)
+        self.assertIsNone(cache.get("a"))
+        self.assertEqual(cache.get("b"), 2)
+
+    def test_get_refreshes_recency(self):
+        cache = LRUCache(2)
+        cache.put("a", 1)
+        cache.put("b", 2)
+        self.assertEqual(cache.get("a"), 1)
+        cache.put("c", 3)
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.get("a"), 1)
+        self.assertEqual(cache.get("c"), 3)
+
+    def test_updating_key_refreshes_recency(self):
+        cache = LRUCache(2)
+        cache.put("a", 1)
+        cache.put("b", 2)
+        cache.put("a", 10)
+        cache.put("c", 3)
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.get("a"), 10)
+        self.assertEqual(cache.get("c"), 3)
 
 
 if __name__ == "__main__":
