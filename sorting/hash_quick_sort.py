@@ -46,8 +46,8 @@ def hash_sort(numbers):
         counts[number] = counts.get(number, 0) + 1
 
     result = []
-    for number in quick_sort(list(counts)):
-        result.extend([number] * counts[number])
+    for number, count in quick_sort_hash_table(counts):
+        result.extend([number] * count)
 
     return result
 

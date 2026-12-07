@@ -19,16 +19,16 @@ class LinkedList:
         current.next = node
 
     def remove(self, value):
-        if self.head is None:
-            return
-        if self.head.value == value:
-            self.head = self.head.next
-            return
+        previous = None
         current = self.head
-        while current.next:
-            if current.next.value == value:
-                current.next = current.next.next
+        while current:
+            if current.value == value:
+                if previous is None:
+                    self.head = current.next
+                else:
+                    previous.next = current.next
                 return
+            previous = current
             current = current.next
 
     def to_list(self):

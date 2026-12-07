@@ -1,4 +1,5 @@
-table = [2,1,6,5,8,15,32,44]
+table = [2, 1, 6, 5, 8, 15, 32, 44]
+
 
 def bubble_sort(x):
     for end in range(len(x) - 1, 0, -1):
@@ -7,4 +8,6 @@ def bubble_sort(x):
                 x[i], x[i + 1] = x[i + 1], x[i]
     return x
 
-print(bubble_sort(table))
+
+if __name__ == "__main__":
+    print(bubble_sort(table))

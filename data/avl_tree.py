@@ -12,6 +12,10 @@ def height(node):
     return node.height
 
 
+def balance_factor(node):
+    return height(node.left) - height(node.right)
+
+
 def update(node):
     node.height = 1 + max(height(node.left), height(node.right))
 
@@ -43,14 +47,14 @@ def insert(node, value):
         node.right = insert(node.right, value)
 
     update(node)
-    balance = height(node.left) - height(node.right)
+    balance = balance_factor(node)
 
     if balance > 1:
-        if height(node.left.right) > height(node.left.left):
+        if balance_factor(node.left) < 0:
             node.left = rotate_left(node.left)
         return rotate_right(node)
     if balance < -1:
-        if height(node.right.left) > height(node.right.right):
+        if balance_factor(node.right) > 0:
             node.right = rotate_right(node.right)
         return rotate_left(node)
     return node
