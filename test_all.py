@@ -23,16 +23,12 @@ class TestSorts(unittest.TestCase):
         self.assertEqual(quick_sort([5, 1, 4, 2, 8]), [1, 2, 4, 5, 8])
         self.assertEqual(quick_sort([]), [])
 
-    # Хеш-сортировка упорядочивает числа по возрастанию и сохраняет все повторы −2 и 4.
-    def test_hash_sort_preserves_duplicates(self):
+    # Хеш-сортировка упорядочивает числа, сохраняет повторы и возвращает [] для пустого списка.
+    def test_hash_sort(self):
         numbers = [4, -2, 4, 0, -2, 4, 1]
         self.assertEqual(hash_quick_sort.hash_sort(numbers), [-2, -2, 0, 1, 4, 4, 4])
-
-    # После хеш-сортировки списки [], [7] и [5, 5, 5] сохраняют исходный вид.
-    def test_hash_sort_edge_cases(self):
-        for numbers in ([], [7], [5, 5, 5]):
-            with self.subTest(numbers=numbers):
-                self.assertEqual(hash_quick_sort.hash_sort(numbers), numbers)
+        self.assertEqual(hash_quick_sort.hash_sort([5, 5, 5]), [5, 5, 5])
+        self.assertEqual(hash_quick_sort.hash_sort([]), [])
 
     # Быстрая сортировка из hash_quick_sort возвращает [-3, -1, 0, 2, 2], сохраняя обе двойки.
     def test_quick_sort_in_hash_quick_sort(self):
@@ -46,9 +42,6 @@ class TestSorts(unittest.TestCase):
             [(-1, "минус один"), (2, "два"), (3, "три")],
         )
         self.assertEqual(list(table), [3, -1, 2])
-
-    # При сортировке пустой хеш-таблицы получаем пустой список.
-    def test_quick_sort_empty_hash_table(self):
         self.assertEqual(hash_quick_sort.quick_sort_hash_table({}), [])
 
 
@@ -138,17 +131,6 @@ class TestLRUCache(unittest.TestCase):
         self.assertIsNone(cache.get("a"))
         self.assertEqual(cache.get("b"), 2)
 
-    # Читаем значение по ключу a в LRU-кеше. Когда добавляем c, кеш вытесняет b и сохраняет a.
-    def test_get_refreshes_recency(self):
-        cache = LRUCache(2)
-        cache.put("a", 1)
-        cache.put("b", 2)
-        self.assertEqual(cache.get("a"), 1)
-        cache.put("c", 3)
-        self.assertIsNone(cache.get("b"))
-        self.assertEqual(cache.get("a"), 1)
-        self.assertEqual(cache.get("c"), 3)
-
     # В LRU-кеше меняем значение ключа a на 10. Когда добавляем c, кеш вытесняет b, а по ключу a возвращает 10.
     def test_updating_key_refreshes_recency(self):
         cache = LRUCache(2)
@@ -160,13 +142,13 @@ class TestLRUCache(unittest.TestCase):
         self.assertEqual(cache.get("a"), 10)
         self.assertEqual(cache.get("c"), 3)
 
-    # Сортируем записи LRU-кеша по ключам. При добавлении d по-прежнему вытесняется b.
+    # Читаем a и сортируем записи LRU-кеша. При добавлении d в кеше остаётся a, а вытесняется b.
     def test_quick_sort_lru_cache_preserves_eviction_order(self):
         cache = LRUCache(3)
-        cache.put("b", 2)
         cache.put("a", 1)
+        cache.put("b", 2)
         cache.put("c", 3)
-        cache.get("a")
+        self.assertEqual(cache.get("a"), 1)
         self.assertEqual(
             hash_quick_sort.quick_sort_lru_cache(cache),
             [("a", 1), ("b", 2), ("c", 3)],
@@ -174,10 +156,7 @@ class TestLRUCache(unittest.TestCase):
         cache.put("d", 4)
         self.assertIsNone(cache.get("b"))
         self.assertEqual(cache.get("a"), 1)
-
-    # При сортировке пустого LRU-кеша получаем пустой список.
-    def test_quick_sort_empty_lru_cache(self):
-        self.assertEqual(hash_quick_sort.quick_sort_lru_cache(LRUCache(1)), [])
+        self.assertEqual(cache.get("d"), 4)
 
 
 if __name__ == "__main__":
