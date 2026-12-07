@@ -46,11 +46,11 @@ def insert(node, value):
     balance = height(node.left) - height(node.right)
 
     if balance > 1:
-        if value > node.left.value:
+        if height(node.left.right) > height(node.left.left):
             node.left = rotate_left(node.left)
         return rotate_right(node)
     if balance < -1:
-        if value < node.right.value:
+        if height(node.right.left) > height(node.right.right):
             node.right = rotate_right(node.right)
         return rotate_left(node)
     return node

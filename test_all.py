@@ -97,6 +97,15 @@ class TestAVLTree(unittest.TestCase):
         self.assertEqual(height(root), 3)
         self.assertEqual(root.value, 4)
 
+    # Вставляем 2, 1 и 1 в АВЛ-дерево. Обе единицы сохраняются, а высота каждой ветви корня равна 1.
+    def test_avl_balance_with_duplicates(self):
+        root = None
+        for value in [2, 1, 1]:
+            root = insert(root, value)
+        self.assertEqual(to_list(root), [1, 1, 2])
+        self.assertEqual(height(root.left), 1)
+        self.assertEqual(height(root.right), 1)
+
 
 class TestLRUCache(unittest.TestCase):
     # При создании LRU-кеша на 0 или -1 элементов ожидаем ошибку ValueError.
