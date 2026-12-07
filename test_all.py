@@ -40,7 +40,8 @@ class TestSorts(unittest.TestCase):
 
 
 class TestArray(unittest.TestCase):
-    # Добавляем три числа, читаем и меняем 1 на 10. После удаления числа 2 остаются два элемента.
+    # Добавляем 1, 2 и 3 в конец массива. Читаем первый элемент и меняем его с 1 на 10.
+    # Удаляем второй элемент (2) и проверяем, что в массиве осталось два числа.
     def test_array(self):
         a = Array()
         a.add(1)
@@ -54,7 +55,7 @@ class TestArray(unittest.TestCase):
 
 
 class TestDeque(unittest.TestCase):
-    # Добавляем числа с обоих концов, удаляем 1 спереди и 3 сзади — остаётся один элемент.
+    # Добавляем числа в начало и конец дека. Удаляем 1 из начала и 3 из конца — остаётся только 2.
     def test_deque(self):
         d = Deque()
         d.add_back(2)
@@ -67,7 +68,7 @@ class TestDeque(unittest.TestCase):
 
 
 class TestLinkedList(unittest.TestCase):
-    # Добавляем 1, 2, 3 по порядку. Удаляем 2 — остаётся [1, 3], затем удаляем 1 — остаётся [3].
+    # Добавляем 1, 2 и 3 в конец связного списка. После удаления 2 остаётся [1, 3], а после удаления 1 — [3].
     def test_linked_list(self):
         lst = LinkedList()
         lst.add(1)
@@ -81,14 +82,14 @@ class TestLinkedList(unittest.TestCase):
 
 
 class TestAVLTree(unittest.TestCase):
-    # После вставки чисел обход дерева возвращает их по возрастанию.
+    # Вставляем числа в АВЛ-дерево и проверяем, что при обходе получаем их по возрастанию.
     def test_avl_tree(self):
         root = None
         for x in [5, 3, 8, 1, 4]:
             root = insert(root, x)
         self.assertEqual(to_list(root), [1, 3, 4, 5, 8])
 
-    # После вставки чисел от 1 до 7 по порядку высота дерева равна 3, а в корне стоит 4.
+    # Вставляем в АВЛ-дерево числа от 1 до 7 по порядку. Высота дерева должна быть 3, а в корне — 4.
     def test_avl_balance(self):
         root = None
         for x in range(1, 8):
@@ -98,14 +99,14 @@ class TestAVLTree(unittest.TestCase):
 
 
 class TestLRUCache(unittest.TestCase):
-    # Создание кеша с ёмкостью 0 или -1 вызывает ошибку ValueError.
+    # При создании LRU-кеша на 0 или -1 элементов ожидаем ошибку ValueError.
     def test_invalid_capacity(self):
         for capacity in (0, -1):
             with self.subTest(capacity=capacity):
                 with self.assertRaises(ValueError):
                     LRUCache(capacity)
 
-    # В кеше на одно место запись b вытесняет a. После этого чтение a возвращает None, а b — 2.
+    # В LRU-кеше на одно место запись b вытесняет a. После этого чтение a возвращает None, а b — 2.
     def test_capacity_one(self):
         cache = LRUCache(1)
         self.assertIsNone(cache.get("a"))
@@ -115,7 +116,7 @@ class TestLRUCache(unittest.TestCase):
         self.assertIsNone(cache.get("a"))
         self.assertEqual(cache.get("b"), 2)
 
-    # После чтения a добавление c вытесняет b. Ключи a и c остаются в кеше.
+    # Читаем значение по ключу a в LRU-кеше. Когда добавляем c, кеш вытесняет b и сохраняет a.
     def test_get_refreshes_recency(self):
         cache = LRUCache(2)
         cache.put("a", 1)
@@ -126,7 +127,7 @@ class TestLRUCache(unittest.TestCase):
         self.assertEqual(cache.get("a"), 1)
         self.assertEqual(cache.get("c"), 3)
 
-    # После обновления a до 10 добавление c вытесняет b. По ключу a по-прежнему получаем 10.
+    # В LRU-кеше меняем значение ключа a на 10. Когда добавляем c, кеш вытесняет b, а по ключу a возвращает 10.
     def test_updating_key_refreshes_recency(self):
         cache = LRUCache(2)
         cache.put("a", 1)
