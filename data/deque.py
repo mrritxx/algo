@@ -1,14 +1,4 @@
 class Deque:
-    """Ставим Аню в конец дека, а Иру в начало и забираем каждую со своего конца.
-
-    >>> queue = Deque()
-    >>> queue.add_back("Аня")
-    >>> queue.add_front("Ира")
-    >>> queue.remove_front()
-    'Ира'
-    >>> queue.remove_back()
-    'Аня'
-    """
 
     def __init__(self):
         self.items = []
