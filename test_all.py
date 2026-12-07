@@ -4,9 +4,9 @@ from data.avl_tree import height, insert, to_list
 from data.deque import Deque
 from data.dynamic_array import Array
 from data.linked_list import LinkedList
-from data.lru_cache import LRUCache
 from sorting import hash_quick_sort
 from sorting.bubble_sort import bubble_sort
+from sorting.hash_quick_sort import LRUCache
 from sorting.quick_sort import quick_sort
 
 
