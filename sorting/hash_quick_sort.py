@@ -10,6 +10,15 @@ def quick_sort(numbers):
     return quick_sort(left) + middle + quick_sort(right)
 
 
+def quick_sort_hash_table(table):
+    keys = quick_sort(list(table))
+    return [(key, table[key]) for key in keys]
+
+
+def quick_sort_lru_cache(cache):
+    return quick_sort_hash_table(cache.items)
+
+
 def hash_sort(numbers):
     counts = {}
     for number in numbers:

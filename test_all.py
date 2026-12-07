@@ -38,6 +38,19 @@ class TestSorts(unittest.TestCase):
     def test_quick_sort_in_hash_quick_sort(self):
         self.assertEqual(hash_quick_sort.quick_sort([2, -1, 0, 2, -3]), [-3, -1, 0, 2, 2])
 
+    # Сортируем записи хеш-таблицы по ключам. В самой таблице порядок остаётся прежним.
+    def test_quick_sort_hash_table(self):
+        table = {3: "три", -1: "минус один", 2: "два"}
+        self.assertEqual(
+            hash_quick_sort.quick_sort_hash_table(table),
+            [(-1, "минус один"), (2, "два"), (3, "три")],
+        )
+        self.assertEqual(list(table), [3, -1, 2])
+
+    # При сортировке пустой хеш-таблицы получаем пустой список.
+    def test_quick_sort_empty_hash_table(self):
+        self.assertEqual(hash_quick_sort.quick_sort_hash_table({}), [])
+
 
 class TestArray(unittest.TestCase):
     # Добавляем 1, 2 и 3 в конец массива. Читаем первый элемент и меняем его с 1 на 10.
@@ -146,6 +159,25 @@ class TestLRUCache(unittest.TestCase):
         self.assertIsNone(cache.get("b"))
         self.assertEqual(cache.get("a"), 10)
         self.assertEqual(cache.get("c"), 3)
+
+    # Сортируем записи LRU-кеша по ключам. При добавлении d по-прежнему вытесняется b.
+    def test_quick_sort_lru_cache_preserves_eviction_order(self):
+        cache = LRUCache(3)
+        cache.put("b", 2)
+        cache.put("a", 1)
+        cache.put("c", 3)
+        cache.get("a")
+        self.assertEqual(
+            hash_quick_sort.quick_sort_lru_cache(cache),
+            [("a", 1), ("b", 2), ("c", 3)],
+        )
+        cache.put("d", 4)
+        self.assertIsNone(cache.get("b"))
+        self.assertEqual(cache.get("a"), 1)
+
+    # При сортировке пустого LRU-кеша получаем пустой список.
+    def test_quick_sort_empty_lru_cache(self):
+        self.assertEqual(hash_quick_sort.quick_sort_lru_cache(LRUCache(1)), [])
 
 
 if __name__ == "__main__":
