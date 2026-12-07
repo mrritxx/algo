@@ -1,5 +1,10 @@
 from collections import OrderedDict
 
+if __package__:
+    from .quick_sort import quick_sort as _quick_sort
+else:
+    from quick_sort import quick_sort as _quick_sort
+
 
 class LRUCache:
     def __init__(self, capacity):
@@ -23,15 +28,7 @@ class LRUCache:
 
 
 def quick_sort(numbers):
-    if len(numbers) <= 1:
-        return numbers
-
-    pivot = numbers[len(numbers) // 2]
-    left = [number for number in numbers if number < pivot]
-    middle = [number for number in numbers if number == pivot]
-    right = [number for number in numbers if number > pivot]
-
-    return quick_sort(left) + middle + quick_sort(right)
+    return _quick_sort(numbers)
 
 
 def quick_sort_hash_table(table):

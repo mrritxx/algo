@@ -3,6 +3,7 @@ import unittest
 from data.avl_tree import height, insert, to_list
 from data.deque import Deque
 from data.dynamic_array import Array
+from data.hash_table import HashTable
 from data.linked_list import LinkedList
 from sorting import hash_quick_sort
 from sorting.bubble_sort import bubble_sort
@@ -11,10 +12,11 @@ from sorting.quick_sort import quick_sort
 
 
 class TestSorts(unittest.TestCase):
-    # Пузырьковая сортировка упорядочивает числа по возрастанию и возвращает [] для пустого списка.
+    # Пузырьковая сортировка упорядочивает целые и дробные числа и возвращает [] для пустого списка.
     def test_bubble_sort(self):
         self.assertEqual(bubble_sort([3, 2, 1]), [1, 2, 3])
         self.assertEqual(bubble_sort([5, 1, 4, 2, 8]), [1, 2, 4, 5, 8])
+        self.assertEqual(bubble_sort([1.9, 1.1]), [1.1, 1.9])
         self.assertEqual(bubble_sort([]), [])
 
     # Быстрая сортировка ставит числа по возрастанию и оставляет пустой список пустым.
@@ -22,6 +24,22 @@ class TestSorts(unittest.TestCase):
         self.assertEqual(quick_sort([3, 2, 1]), [1, 2, 3])
         self.assertEqual(quick_sort([5, 1, 4, 2, 8]), [1, 2, 4, 5, 8])
         self.assertEqual(quick_sort([]), [])
+
+    # Проверяем быструю сортировку для списка и модуля хеш-таблицы на длинных наборах чисел.
+    def test_quick_sort_long_lists(self):
+        ascending = list(range(2000))
+        for case, numbers in [
+            ("по возрастанию", ascending),
+            ("по убыванию", ascending[::-1]),
+            ("все равны", [7] * 2000),
+            ("максимум в середине", ascending[::2] + ascending[::-2]),
+        ]:
+            with self.subTest(case=case):
+                original = numbers.copy()
+                expected = sorted(original)
+                self.assertEqual(quick_sort(numbers), expected)
+                self.assertEqual(hash_quick_sort.quick_sort(numbers=numbers), expected)
+                self.assertEqual(numbers, original)
 
     # Хеш-сортировка упорядочивает числа, сохраняет повторы и возвращает [] для пустого списка.
     def test_hash_sort(self):
@@ -111,6 +129,35 @@ class TestAVLTree(unittest.TestCase):
         self.assertEqual(to_list(root), [1, 1, 2])
         self.assertEqual(height(root.left), 1)
         self.assertEqual(height(root.right), 1)
+
+
+class TestHashTable(unittest.TestCase):
+    # Ключи 1 и 5 попадают в одну ячейку. Обновляем и удаляем 1, а значение 5 остаётся доступным.
+    def test_collisions_updates_and_deletion(self):
+        table = HashTable(capacity=4)
+        table[1] = "один"
+        table[5] = "пять"
+        table[1] = "новое значение"
+        self.assertEqual(len(table), 2)
+        self.assertEqual(table[1], "новое значение")
+        del table[1]
+        self.assertEqual(len(table), 1)
+        self.assertEqual(table[5], "пять")
+        with self.assertRaises(KeyError):
+            _ = table[1]
+        with self.assertRaises(KeyError):
+            del table[1]
+
+    # Заполняем хеш-таблицу на одну ячейку. После расширения все пары доступны для сортировки.
+    def test_growing_table_retains_items(self):
+        table = HashTable(capacity=1)
+        for key in ["в", "а", "б", "г", "д"]:
+            table[key] = key.upper()
+        self.assertEqual(len(table), 5)
+        self.assertEqual(
+            hash_quick_sort.quick_sort_hash_table(table),
+            [("а", "А"), ("б", "Б"), ("в", "В"), ("г", "Г"), ("д", "Д")],
+        )
 
 
 class TestLRUCache(unittest.TestCase):
