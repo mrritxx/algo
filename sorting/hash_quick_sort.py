@@ -33,15 +33,3 @@ def quick_sort_hash_table(table):
 
 def quick_sort_lru_cache(cache):
     return quick_sort_hash_table(cache.items)
-
-
-def hash_sort(numbers):
-    counts = {}
-    for number in numbers:
-        counts[number] = counts.get(number, 0) + 1
-
-    result = []
-    for number, count in quick_sort_hash_table(counts):
-        result.extend([number] * count)
-
-    return result
