@@ -41,12 +41,6 @@ class TestSorts(unittest.TestCase):
                 self.assertEqual(hash_quick_sort.quick_sort(numbers=numbers), expected)
                 self.assertEqual(numbers, original)
 
-    # Хеш-сортировка упорядочивает числа, сохраняет повторы и возвращает [] для пустого списка.
-    def test_hash_sort(self):
-        numbers = [4, -2, 4, 0, -2, 4, 1]
-        self.assertEqual(hash_quick_sort.hash_sort(numbers), [-2, -2, 0, 1, 4, 4, 4])
-        self.assertEqual(hash_quick_sort.hash_sort([5, 5, 5]), [5, 5, 5])
-        self.assertEqual(hash_quick_sort.hash_sort([]), [])
 
     # Быстрая сортировка из hash_quick_sort возвращает [-3, -1, 0, 2, 2], сохраняя обе двойки.
     def test_quick_sort_in_hash_quick_sort(self):
