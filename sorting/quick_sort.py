@@ -1,5 +1,3 @@
-table = [2,1,6,5,8,15,32,44]
-
 def quick_sort(x):
     if len(x) <= 1:
         return x
@@ -27,7 +25,3 @@ def quick_sort(x):
         pending.append((equal, True))
         pending.append((left, False))
     return result
-
-
-if __name__ == "__main__":
-    print(quick_sort(table))
