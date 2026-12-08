@@ -23,9 +23,11 @@ class LRUCache:
         if len(self.items) > self.capacity:
             self.items.popitem(last=False)
 
+
 def quick_sort(numbers):
     return _quick_sort(numbers)
-    
+
+
 def quick_sort_hash_table(table):
     keys = quick_sort(list(table))
     return [(key, table[key]) for key in keys]
